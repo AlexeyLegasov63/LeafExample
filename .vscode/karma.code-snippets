@@ -1,0 +1,84 @@
+{
+  "Service / Controller": {
+    "prefix": ["controller", "service"],
+    "description": "Create a game service or controller",
+    "body": [
+      "local ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g} = {",
+      "\tLoadOrder = 1,",
+      "\tDepends = {",
+      "\t},",
+      "}",
+      "",
+      "function ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}:onInit()",
+      "end",
+      "",
+      "function ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}:onStart()",
+      "end",
+      "",
+      "return ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}"
+    ]
+  },
+  "Component": {
+    "prefix": ["component"],
+    "description": "Create a game component",
+    "body": [
+      "local ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g} = {",
+      "\tTag = \"${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}\",",
+      "\tDepends = {",
+      "\t},",
+      "}",
+      "",
+      "function ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}:onSpawn()",
+      "end",
+      "",
+      "function ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}:onDespawn()",
+      "end",
+      "",
+      "return ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}"
+    ]
+  },
+  "Class": {
+    "prefix": ["class"],
+    "description": "Create a class",
+    "body": [
+      "local ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g} = {}",
+      "${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}.__index = ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}",
+      "",
+      "function ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}.new()",
+      "\tlocal self = setmetatable({}, ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g})",
+      "\t",
+      "\treturn self",
+      "end",
+      "",
+      "return ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}"
+    ]
+  },
+  "Module": {
+    "prefix": ["util", "module"],
+    "description": "Create a module",
+    "body": [
+      "local ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g} = {}",
+      "",
+      "function ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}.doSomething()",
+      "end",
+      "",
+      "return ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}"
+    ]
+  },
+  "Module Function": {
+    "prefix": ["mf", "modulefunction", "functionmodule"],
+    "description": "Create a module function",
+    "body": [
+      "function ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}.doSomething()",
+      "end"
+    ]
+  },
+  "Module Method": {
+    "prefix": ["method", "modulemethod"],
+    "description": "Create a module method",
+    "body": [
+      "function ${TM_FILENAME_BASE/(.*)/${1:/pascalcase}/g}:doSomething()",
+      "end"
+    ]
+  }
+}

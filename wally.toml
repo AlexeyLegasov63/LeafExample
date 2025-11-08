@@ -1,0 +1,10 @@
+[package]
+name = "alexeylegasov63/leafexample"
+version = "0.1.0"
+registry = "https://github.com/UpliftGames/wally-index"
+realm = "shared"
+private = true
+
+[dependencies]
+Leaf = "alexeylegasov63/leafframeworkrbx@0.1.6"
+
